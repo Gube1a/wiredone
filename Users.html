@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}მომხმარებლები — WIRE{% endblock %}
+
+{% block content %}
+  <div class="admin-header">
+    <h1 class="admin-title">მომხმარებლების მართვა</h1>
+    <a class="btn" href="{{ url_for('new_user') }}">+ ახალი მომხმარებელი</a>
+  </div>
+
+  {% if users %}
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>მომხმარებელი</th>
+          <th>როლი</th>
+          <th>დარეგისტრირდა</th>
+          <th>მოქმედება</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+          <tr>
+            <td class="row-title">
+              {{ user.username }}
+              {% if user.id == session.user_id %}<span class="role-tag">(თქვენ)</span>{% endif %}
+            </td>
+            <td>
+              <span class="role-badge role-{{ user.role }}">
+                {{ 'ადმინისტრატორი' if user.role == 'admin' else 'რედაქტორი' }}
+              </span>
+            </td>
+            <td class="col-date">{{ user.created_at.strftime('%d.%m.%Y') }}</td>
+            <td>
+              {% if user.id != session.user_id %}
+                <form class="confirm-delete" method="POST"
+                      action="{{ url_for('delete_user', user_id=user.id) }}"
+                      data-confirm="ნამდვილად გსურთ '{{ user.username }}'-ის წაშლა?">
+                  <button type="submit" class="btn btn-danger">წაშლა</button>
+                </form>
+              {% else %}
+                <span class="col-date">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="admin-empty">მომხმარებლები არ მოიძებნა.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Wire — News Portal{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Google AdSense — ჩაანაცვლე ca-pub-XXXXXXXXXXXXXXXX შენი რეალური Publisher ID-ით -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('index') }}">WIRE<span class="brand-dot">.</span></a>
+      <nav class="site-nav">
+        {% if session.user_id %}
+          <a href="{{ url_for('admin_dashboard') }}">პანელი</a>
+          {% if session.role == 'admin' %}
+            <a href="{{ url_for('manage_users') }}">მომხმარებლები</a>
+          {% endif %}
+          <span class="nav-user">{{ session.username }}</span>
+          <a href="{{ url_for('logout') }}">გასვლა</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  {% include "_ad_slot.html" %}
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>WIRE News Portal · {{ current_year }}</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

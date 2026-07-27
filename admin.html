@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}პანელი — WIRE{% endblock %}
+
+{% block content %}
+  <div class="admin-header">
+    <h1 class="admin-title">სტატიების მართვა</h1>
+    <a class="btn" href="{{ url_for('new_article') }}">+ ახალი სტატია</a>
+  </div>
+
+  {% if articles %}
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>სათაური</th>
+          <th>თარიღი</th>
+          <th>მოქმედება</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for article in articles %}
+          <tr>
+            <td class="row-title">
+              <a href="{{ url_for('article_detail', article_id=article.id) }}">{{ article.title }}</a>
+            </td>
+            <td class="col-date">{{ article.created_at.strftime('%d.%m.%Y') }}</td>
+            <td>
+              <div class="col-actions">
+                <a class="btn btn-secondary" href="{{ url_for('edit_article', article_id=article.id) }}">რედაქტირება</a>
+                <form class="confirm-delete" method="POST"
+                      action="{{ url_for('delete_article', article_id=article.id) }}"
+                      data-confirm="ნამდვილად გსურთ '{{ article.title }}'-ის წაშლა?">
+                  <button type="submit" class="btn btn-danger">წაშლა</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="admin-empty">სტატიები ჯერ არ გაქვთ დამატებული.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}რედაქტირება — WIRE{% endblock %}
+
+{% block content %}
+  <div class="form-card wide">
+    <h1 class="form-title">სტატიის რედაქტირება</h1>
+
+    <form method="POST" action="{{ url_for('edit_article', article_id=article.id) }}" enctype="multipart/form-data">
+      <div class="field">
+        <label for="title">სათაური</label>
+        <input type="text" id="title" name="title" value="{{ article.title }}" required autofocus>
+      </div>
+
+      <div class="field">
+        <label for="content">შინაარსი</label>
+        <textarea id="content" name="content" required>{{ article.content }}</textarea>
+      </div>
+
+      {% if article.image_filename %}
+        <div class="current-image">
+          <img src="{{ url_for('static', filename='uploads/' + article.image_filename) }}" alt="{{ article.title }}">
+          <span>მიმდინარე სურათი</span>
+        </div>
+        <div class="field-checkbox">
+          <input type="checkbox" id="remove_image" name="remove_image">
+          <label for="remove_image" style="margin:0; text-transform:none; letter-spacing:0;">სურათის მოხსნა (ახლის ატვირთვის გარეშე)</label>
+        </div>
+      {% endif %}
+
+      <div class="field">
+        <label for="image-input">ახალი სურათი (არასავალდებულო)</label>
+        <input type="file" id="image-input" name="image" accept="image/png,image/jpeg,image/gif,image/webp">
+        <div id="image-preview-wrap">
+          <img id="image-preview" alt="გადახედვა">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">ცვლილებების შენახვა</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_dashboard') }}">გაუქმება</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
